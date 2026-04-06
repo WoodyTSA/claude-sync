@@ -115,7 +115,7 @@ else
             LOCAL_PATH="$PROJECTS_DIR/$LOCAL_NAME"
 
             if [ ! -e "$LOCAL_PATH" ]; then
-                ln -s "$DIR_NAME" "$LOCAL_PATH"
+                ln -s -- "$DIR_NAME" "$LOCAL_PATH"
                 echo "  ✅ $LOCAL_NAME -> $DIR_NAME"
                 BRIDGED=$((BRIDGED + 1))
             else
