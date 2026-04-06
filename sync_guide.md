@@ -198,3 +198,72 @@ ls ~/Library/Mobile\ Documents/com~apple~CloudDocs/ClaudeSync/backups/
 - **不要同时在两台 Mac 上操作** — iCloud 没有文件锁，同时写会冲突
 - **切换前等 iCloud 同步完成** — Finder 中确认无云朵/进度条
 - **敏感信息**（API key 等）在 settings.json 中，iCloud 同步后两台机器都能看到，注意保管 Apple ID 安全
+
+---
+
+## 项目 Git 管理规范
+
+### 新项目必须做的事
+
+每个新项目创建时，确保：
+
+1. **添加 `.gitignore`**（推送前必须有，否则大文件会进入历史无法清除）：
+   ```gitignore
+   node_modules/
+   out/
+   build/
+   dist/
+   .next/
+   .remotion/
+   *.mp4
+   *.wav
+   *.mp3
+   .DS_Store
+   .env
+   .env.local
+   __pycache__/
+   .venv/
+   venv/
+   ```
+
+2. **创建 GitHub 私有仓库并推送**：
+   ```bash
+   cd 项目目录
+   git init
+   git add -A
+   git commit -m "init: 项目描述"
+   gh repo create 项目名 --private --source=. --push
+   ```
+
+### 切换电脑前（在当前 Mac 上）
+
+```bash
+cd 项目目录
+git add -A
+git commit -m "wip: 进度描述"
+git push
+```
+
+### 切换电脑后（在另一台 Mac 上）
+
+**首次 clone：**
+```bash
+gh repo clone WoodyTSA/项目名
+cd 项目名
+npm install    # Node 项目
+# pip install -r requirements.txt   # Python 项目
+```
+
+**后续同步：**
+```bash
+cd 项目目录
+git pull
+npm install    # 如果 package.json 有变化
+```
+
+### 已有项目仓库
+
+| 项目 | 仓库 | 说明 |
+|------|------|------|
+| lecture2-remotion | `WoodyTSA/lecture2-remotion` (private) | 动效视频工具 v4.0 |
+| claude-sync | `WoodyTSA/claude-sync` (public) | 本同步方案 |
